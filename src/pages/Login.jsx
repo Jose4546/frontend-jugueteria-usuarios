@@ -10,61 +10,63 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
-  e.preventDefault();
-  setLoading(true);
+    e.preventDefault();
+    setLoading(true);
 
-  try {
-    console.log("🔁 Enviando login:", { email, password: password ? "****" : "" });
-
-    const res = await fetch("http://localhost:5000/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    console.log("📡 Status HTTP:", res.status, res.statusText);
-
-    let data;
     try {
-      data = await res.json();
-      console.log("📥 Body JSON:", data);
-    } catch (jsonErr) {
-      console.error("❌ No se pudo parsear JSON:", jsonErr);
-      const text = await res.text();
-      console.error("📄 Cuerpo (texto):", text);
-      alert("Respuesta inválida del servidor. Revisa la consola (Network).");
-      return;
-    }
+      const res = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (!res.ok) {
-      console.warn("⚠️ Respuesta no OK:", data);
-      alert(data.message || "Error al iniciar sesión");
-      return;
-    }
+      const data = await res.json();
 
-    localStorage.setItem("tipo_usuario", data.tipo_usuario);
-    localStorage.setItem("email", data.email);
+      console.log("STATUS ->", res.status, data);
 
-    console.log("✅ Login OK. tipo_usuario:", data.tipo_usuario);
+      // 🛑 SI EL BACKEND RESPONDE ERROR, DETENER LOGIN
+      if (res.status === 403) {
+        alert(data.message);
+        setLoading(false);
+        return;
+      }
 
-    if (data.tipo_usuario === "Empleado") {
-      console.log("➡️ Redirigiendo a /admin");
-      navigate("/admin", { replace: true });
-    } else if (data.tipo_usuario === "Cliente") {
-      console.log("➡️ Redirigiendo a /cliente");
-      navigate("/cliente", { replace: true });
-    } else {
-      console.log("➡️ Redirigiendo a /");
+      if (res.status === 400) {
+        alert(data.message);
+        setLoading(false);
+        return;
+      }
+
+      if (!res.ok) {
+        alert("Error al iniciar sesión");
+        setLoading(false);
+        return;
+      }
+
+      // 🔐 Guardar datos
+      localStorage.setItem("tipo_usuario", data.tipo_usuario);
+      localStorage.setItem("email", data.email);
+
+      // 🚀 Redirigir según rol
+      if (data.tipo_usuario === "Empleado") {
+        navigate("/admin", { replace: true });
+        return;
+      }
+
+      if (data.tipo_usuario === "Cliente") {
+        navigate("/cliente", { replace: true });
+        return;
+      }
+
       navigate("/", { replace: true });
-    }
-  } catch (err) {
-    console.error("❌ Error catch handleLogin:", err);
-    alert("Error en el servidor. Intenta más tarde.");
-  } finally {
-    setLoading(false);
-  }
-};
 
+    } catch (err) {
+      console.error(err);
+      alert("Error al conectar con el servidor.");
+    }
+
+    setLoading(false);
+  };
 
   return (
     <div className="login-container">
@@ -111,6 +113,24 @@ const Login = () => {
             <button type="submit" className="login-btn" disabled={loading}>
               {loading ? "Iniciando..." : "Entrar"}
             </button>
+<button
+  onClick={() => window.location.href = "http://localhost:5000/api/auth/google"}
+  className="google-btn"
+>
+  <img
+    src="https://developers.google.com/identity/images/g-logo.png"
+    alt="Google logo"
+    style={{ width: "20px", marginRight: "10px" }}
+  />
+  Iniciar sesión con Google
+</button>
+
+            <p className="recover-link" style={{ marginTop: "12px" }}>
+              <Link to="/forgot-password" className="highlight">
+                ¿Olvidaste tu contraseña?
+              </Link>
+            </p>
+
 
             <p className="register-link">
               ¿No tienes cuenta?{" "}

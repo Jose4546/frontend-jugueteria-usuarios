@@ -1,83 +1,72 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-function ForgotPassword() {
+const ForgotPassword = () => {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const API_URL = "http://localhost:5000/api/auth";
+
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+        const res = await fetch(`${API_URL}/forgot-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+      const data = await res.json();
+      setMessage(data.message || "Revisa tu correo.");
+    } catch (err) {
+      setMessage("Error al enviar la solicitud.");
+      console.error(err);
+    }
+
+    setLoading(false);
+  };
+
   return (
-    <div style={styles.container}>
-      <h2 style={styles.title}>Recuperar Contraseña</h2>
-      <p style={styles.subtitle}>
-        Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.
-      </p>
+    <div className="login-container">
+      <div className="login-box">
 
-      <form style={styles.form}>
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          style={styles.input}
-          required
-        />
-        <button type="submit" style={styles.button}>
-          Enviar enlace
-        </button>
-      </form>
+        <div className="login-left">
+          <h1>JUGUETERÍA Y</h1>
+          <h2>NOVEDADES MARTÍNEZ</h2>
+          <p>Sistema de Gestión Integral</p>
+        </div>
 
-      <div style={styles.links}>
-        <Link to="/login" style={styles.link}>Volver al inicio de sesión</Link>
+        <div className="login-right">
+          <h2>Recuperar contraseña</h2>
+          <p>Ingresa tu correo registrado para recibir un enlace</p>
+
+          <form onSubmit={handleSubmit} className="login-form">
+            <label>Correo Electrónico</label>
+            <input
+              type="email"
+              placeholder="usuario@ejemplo.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+
+            <button type="submit" className="login-btn" disabled={loading}>
+              {loading ? "Enviando..." : "Enviar enlace"}
+            </button>
+
+            {message && <p className="status-message">{message}</p>}
+
+            <p className="register-link">
+              <Link to="/login" className="highlight">Volver al inicio</Link>
+            </p>
+          </form>
+        </div>
       </div>
     </div>
   );
-}
-
-const styles = {
-  container: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    height: "100vh",
-    backgroundColor: "#fce4ec",
-    fontFamily: "Poppins, sans-serif",
-  },
-  title: {
-    marginBottom: "10px",
-    color: "#F93B9A",
-  },
-  subtitle: {
-    marginBottom: "20px",
-    width: "80%",
-    textAlign: "center",
-    color: "#555",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    width: "300px",
-  },
-  input: {
-    padding: "10px",
-    marginBottom: "15px",
-    borderRadius: "8px",
-    border: "1px solid #ccc",
-    outline: "none",
-    fontSize: "16px",
-  },
-  button: {
-    backgroundColor: "#F93B9A",
-    color: "#fff",
-    border: "none",
-    borderRadius: "8px",
-    padding: "10px",
-    fontSize: "16px",
-    cursor: "pointer",
-  },
-  links: {
-    marginTop: "15px",
-  },
-  link: {
-    color: "#F93B9A",
-    textDecoration: "none",
-    fontWeight: "bold",
-  },
 };
-
 export default ForgotPassword;

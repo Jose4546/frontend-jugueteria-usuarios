@@ -1,3 +1,4 @@
+// src/pages/AdminPanel.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import UsuariosAdmin from "../components/UsuariosAdmin";
@@ -6,136 +7,148 @@ function AdminPanel() {
   const [activeCategory, setActiveCategory] = useState(null);
   const navigate = useNavigate();
 
-  const toggleCategory = (category) => {
-    setActiveCategory(activeCategory === category ? null : category);
+  const handleNavigation = (category, route) => {
+    setActiveCategory(category);
+    navigate(route);
   };
 
   return (
     <div style={styles.container}>
-      {/* Header superior */}
-      <header style={styles.header}>
-        <h1 style={styles.headerTitle}>Panel de Administración</h1>
-        <div style={styles.headerButtons}>
+      {/* Sidebar */}
+      <aside style={styles.sidebar}>
+        <h2 style={styles.logo}>🧸 Juguetería Martínez</h2>
+        <nav style={styles.nav}>
+          {[
+            { name: "Dashboard", route: "/admin" },
+            { name: "Productos", route: "/inventario" },
+            { name: "Ventas", route: "/historial-ventas" },
+            { name: "Inventario", route: "/inventario" },
+            { name: "Apartados", route: "/apartados" }, // ✅ redirige al componente Apartados.jsx
+            { name: "Clientes", route: "/clientes" },
+            { name: "Reportes", route: "/reportes" },
+          ].map((item) => (
+            <button
+              key={item.name}
+              style={{
+                ...styles.navButton,
+                backgroundColor:
+                  activeCategory === item.name ? "#fff" : "transparent",
+                color: activeCategory === item.name ? "#F93B9A" : "#fff",
+              }}
+              onClick={() => handleNavigation(item.name, item.route)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </nav>
+        <div style={styles.logoutSection}>
           <button
-            style={styles.navButton}
-            onClick={() => navigate("/")}
-          >
-            🏠 Inicio
-          </button>
-          <button
-            style={styles.navButton}
+            style={styles.logoutButton}
             onClick={() => navigate("/login")}
           >
             🚪 Cerrar sesión
           </button>
         </div>
-      </header>
+      </aside>
 
-      <div style={styles.content}>
-        {/* Menú lateral */}
-        <aside style={styles.sidebar}>
-          <h2 style={styles.sidebarTitle}>Menú principal</h2>
+      {/* Contenido principal */}
+      <main style={styles.main}>
+        <header style={styles.header}>
+          <h1 style={styles.headerTitle}>Dashboard</h1>
+          <p style={styles.headerSubtitle}>Resumen general del negocio</p>
+        </header>
 
-          {/* Botones directos */}
-          <button
-            style={styles.sideButton}
-            onClick={() => navigate("/inventario")}
-          >
-            📦 Inventario
-          </button>
-          <button
-            style={styles.sideButton}
-            onClick={() => navigate("/estadisticas")}
-          >
-            📊 Estadísticas
-          </button>
-
-          <h3 style={{ ...styles.sidebarTitle, marginTop: "20px" }}>
-            Categorías
-          </h3>
-
-          {["Juguetes", "Didácticos", "Electrónicos", "Ofertas"].map(
-            (category) => (
-              <div key={category} style={styles.categorySection}>
-                <button
-                  style={{
-                    ...styles.categoryButton,
-                    backgroundColor:
-                      activeCategory === category ? "#F93B9A" : "#fff",
-                    color: activeCategory === category ? "#fff" : "#F93B9A",
-                  }}
-                  onClick={() => toggleCategory(category)}
-                >
-                  {category}
-                </button>
-
-                {activeCategory === category && (
-                  <div style={styles.dropdown}>
-                    <p style={styles.item}>Ver productos</p>
-                    <p style={styles.item}>Agregar nuevo</p>
-                    <p style={styles.item}>Editar / Eliminar</p>
-                  </div>
-                )}
-              </div>
-            )
-          )}
-        </aside>
-
-        {/* Contenido principal */}
-        <main style={styles.main}>
-          <h2 style={styles.sectionTitle}>Productos más vendidos</h2>
-          <div style={styles.productsGrid}>
-            {[
-              { name: "Muñeca Fashion", price: "$350" },
-              { name: "Auto Control Remoto", price: "$420" },
-              { name: "Set de Bloques", price: "$280" },
-              { name: "Rompecabezas 3D", price: "$320" },
-              { name: "Pelota Saltarina", price: "$150" },
-              { name: "Carrito de Bomberos", price: "$390" },
-            ].map((product, index) => (
-              <div key={index} style={styles.productCard}>
-                <div style={styles.productImage}></div>
-                <h3 style={styles.productName}>{product.name}</h3>
-                <p style={styles.productPrice}>{product.price}</p>
-              </div>
-            ))}
+        {/* Tarjetas superiores */}
+        <section style={styles.stats}>
+          <div style={{ ...styles.card, backgroundColor: "#F93B9A" }}>
+            <h3 style={styles.cardTitle}>$45,230</h3>
+            <p style={styles.cardText}>Ventas del Mes</p>
           </div>
-          <UsuariosAdmin />
-        </main>
-        
+          <div style={{ ...styles.card, backgroundColor: "#22B8F0" }}>
+            <h3 style={styles.cardTitle}>342</h3>
+            <p style={styles.cardText}>Productos Vendidos</p>
+          </div>
+          <div style={{ ...styles.card, backgroundColor: "#F9A825" }}>
+            <h3 style={styles.cardTitle}>927</h3>
+            <p style={styles.cardText}>Productos en Stock</p>
+          </div>
+          <div style={{ ...styles.card, backgroundColor: "#7B61FF" }}>
+            <h3 style={styles.cardTitle}>1,245</h3>
+            <p style={styles.cardText}>Clientes Registrados</p>
+          </div>
+        </section>
 
-      </div>
+        {/* Secciones inferiores */}
+        <div style={styles.grid}>
+          <section style={styles.section}>
+            <h2 style={styles.sectionTitle}>Productos Más Vendidos</h2>
+            <div style={styles.list}>
+              <p>LEGO Classic - 87 unidades - $12,450</p>
+              <p>Barbie Dreamhouse - 64 unidades - $9,280</p>
+              <p>Hot Wheels Set - 52 unidades - $7,150</p>
+            </div>
+          </section>
+
+          <section style={styles.section}>
+            <h2 style={styles.sectionTitle}>Ventas Recientes</h2>
+            <div style={styles.list}>
+              <p>Venta #1234 - María González - $450.00 - hace 12 min</p>
+              <p>Venta #1233 - Juan Pérez - $1,200.00 - hace 30 min</p>
+              <p>Venta #1232 - Ana Martínez - $780.00 - hace 55 min</p>
+            </div>
+          </section>
+        </div>
+
+        <UsuariosAdmin />
+      </main>
     </div>
   );
 }
 
 const styles = {
   container: {
-    height: "100vh",
     display: "flex",
-    flexDirection: "column",
+    height: "100vh",
     fontFamily: "Poppins, sans-serif",
     backgroundColor: "#F5F6FA",
   },
-  header: {
-    backgroundColor: "#F93B9A",
+  sidebar: {
+    width: "240px",
+    background: "linear-gradient(180deg, #F93B9A 0%, #F75BB3 100%)",
     color: "#fff",
-    padding: "15px 25px",
-    boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
     display: "flex",
+    flexDirection: "column",
     justifyContent: "space-between",
-    alignItems: "center",
+    padding: "25px 15px",
   },
-  headerTitle: {
-    margin: 0,
-    fontSize: "22px",
+  logo: {
+    fontSize: "18px",
     fontWeight: "600",
+    textAlign: "center",
+    marginBottom: "30px",
   },
-  headerButtons: {
+  nav: {
     display: "flex",
+    flexDirection: "column",
     gap: "10px",
   },
   navButton: {
+    backgroundColor: "transparent",
+    border: "none",
+    color: "#fff",
+    textAlign: "left",
+    padding: "10px 15px",
+    borderRadius: "8px",
+    fontSize: "15px",
+    fontWeight: "500",
+    cursor: "pointer",
+    transition: "0.3s",
+  },
+  logoutSection: {
+    textAlign: "center",
+    marginTop: "auto",
+  },
+  logoutButton: {
     backgroundColor: "#fff",
     color: "#F93B9A",
     border: "none",
@@ -143,97 +156,67 @@ const styles = {
     padding: "8px 12px",
     cursor: "pointer",
     fontWeight: "600",
-    fontSize: "14px",
-    transition: "all 0.3s ease",
   },
-  content: {
-    display: "flex",
+  main: {
     flex: 1,
+    padding: "25px 40px",
+    overflowY: "auto",
   },
-  sidebar: {
-    width: "260px",
-    backgroundColor: "#fff",
-    borderRight: "1px solid #eee",
+  header: {
+    marginBottom: "20px",
+  },
+  headerTitle: {
+    fontSize: "26px",
+    color: "#333",
+    marginBottom: "5px",
+  },
+  headerSubtitle: {
+    color: "#777",
+    fontSize: "15px",
+  },
+  stats: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+    gap: "20px",
+    marginBottom: "30px",
+  },
+  card: {
+    borderRadius: "12px",
+    color: "#fff",
     padding: "20px",
-    boxShadow: "2px 0 5px rgba(0,0,0,0.05)",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+    textAlign: "center",
   },
-  sidebarTitle: {
+  cardTitle: {
+    fontSize: "22px",
+    marginBottom: "5px",
+  },
+  cardText: {
+    fontSize: "14px",
+    opacity: "0.9",
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "20px",
+  },
+  section: {
+    backgroundColor: "#fff",
+    padding: "20px",
+    borderRadius: "12px",
+    boxShadow: "0 3px 8px rgba(0,0,0,0.1)",
+  },
+  sectionTitle: {
     color: "#F93B9A",
     fontSize: "18px",
     marginBottom: "15px",
   },
-  sideButton: {
-    width: "100%",
-    padding: "10px",
-    border: "1px solid #F93B9A",
-    borderRadius: "8px",
-    backgroundColor: "#fff",
-    color: "#F93B9A",
-    fontSize: "15px",
-    marginBottom: "10px",
-    cursor: "pointer",
-    transition: "0.3s",
-  },
-  categorySection: {
-    marginBottom: "10px",
-  },
-  categoryButton: {
-    width: "100%",
-    padding: "10px",
-    border: "1px solid #F93B9A",
-    borderRadius: "8px",
-    fontSize: "15px",
-    cursor: "pointer",
-    transition: "all 0.3s ease",
-  },
-  dropdown: {
-    backgroundColor: "#FFF0F6",
-    marginTop: "5px",
-    borderRadius: "6px",
-    padding: "8px 12px",
-  },
-  item: {
-    margin: "6px 0",
-    fontSize: "14px",
+  list: {
     color: "#444",
-    cursor: "pointer",
-  },
-  main: {
-    flex: 1,
-    padding: "25px",
-  },
-  sectionTitle: {
-    color: "#F93B9A",
-    fontSize: "20px",
-    marginBottom: "20px",
-  },
-  productsGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
-    gap: "20px",
-  },
-  productCard: {
-    backgroundColor: "#fff",
-    borderRadius: "12px",
-    padding: "15px",
-    textAlign: "center",
-    boxShadow: "0 3px 8px rgba(0,0,0,0.1)",
-  },
-  productImage: {
-    height: "100px",
-    backgroundColor: "#FDE1EB",
-    borderRadius: "10px",
-    marginBottom: "10px",
-  },
-  productName: {
-    color: "#333",
-    fontSize: "15px",
-    marginBottom: "5px",
-  },
-  productPrice: {
-    color: "#F93B9A",
-    fontWeight: "600",
+    lineHeight: "1.8",
+    fontSize: "14px",
   },
 };
 
 export default AdminPanel;
+

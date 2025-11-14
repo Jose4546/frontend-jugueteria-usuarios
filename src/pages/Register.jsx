@@ -1,4 +1,4 @@
-// Register.jsx
+// src/pages/Register.jsx
 import React, { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
@@ -11,30 +11,17 @@ const strengthColor = (score) => {
 
 const calcPasswordScore = (p) => {
   let score = 0;
-
-  // length
   if (p.length >= 8) score += 25;
   else score += Math.max(0, (p.length / 8) * 25);
-
-  // lowercase
   if (/[a-z]/.test(p)) score += 15;
-
-  // uppercase
   if (/[A-Z]/.test(p)) score += 15;
-
-  // number
   if (/\d/.test(p)) score += 20;
-
-  // special char
   if (/[^A-Za-z0-9]/.test(p)) score += 25;
-
-  // cap at 100
   return Math.min(100, Math.round(score));
 };
 
 const Register = () => {
   const navigate = useNavigate();
-
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,12 +41,20 @@ const Register = () => {
     match: password && password === password2,
   };
 
-  const canSubmit = rules.length && rules.lowercase && rules.uppercase && rules.number && rules.special && rules.match && accepted && !submitting;
+  const canSubmit =
+    rules.length &&
+    rules.lowercase &&
+    rules.uppercase &&
+    rules.number &&
+    rules.special &&
+    rules.match &&
+    accepted &&
+    !submitting;
 
   const handleRegister = async (e) => {
     e.preventDefault();
     if (!canSubmit) {
-      alert("Asegúrate de cumplir todas las reglas de contraseña, aceptar términos y confirmar la contraseña.");
+      alert("Verifica que cumplas todas las condiciones y aceptes los términos.");
       return;
     }
 
@@ -83,29 +78,23 @@ const Register = () => {
   };
 
   return (
-    <div className="register-container">
-      <div className="register-box">
-        {/* Panel Izquierdo */}
-        <div className="register-left">
-          <h1>
-            JUGUETERÍA Y <br /> NOVEDADES
-          </h1>
-          <h2>MARTÍNEZ</h2>
-          <div className="line" />
-          <p>Sistema de Gestión Integral</p>
-          <div className="circles">
-            <span className="circle cyan" />
-            <span className="circle yellow" />
-            <span className="circle orange" />
+    <div className="register-page">
+      <div className="register-card">
+        {/* Encabezado con logo */}
+        <header className="register-header">
+          <div className="logo">🧸 JM</div>
+          <div>
+            <h1>Registro de Cliente</h1>
+            <p>Únete al sistema de Juguetería Martínez</p>
           </div>
-        </div>
+        </header>
 
-        {/* Panel Derecho */}
-        <div className="register-right">
-          <h2>Crear Cuenta</h2>
-          <p>Completa tus datos para registrarte</p>
-
+        {/* Contenido principal */}
+        <div className="register-content">
           <form onSubmit={handleRegister} className="register-form">
+            <h2>Crear una nueva cuenta</h2>
+            <p className="form-subtitle">Completa tus datos para comenzar</p>
+
             <label>Nombre Completo</label>
             <input
               type="text"
@@ -133,7 +122,6 @@ const Register = () => {
               required
             />
 
-            {/* Strength bar */}
             <div className="strength-row">
               <div className="strength-bar-bg">
                 <div
@@ -142,7 +130,7 @@ const Register = () => {
                     width: `${score}%`,
                     backgroundColor: color,
                   }}
-                />
+                ></div>
               </div>
               <div className="strength-label" style={{ color }}>
                 {score >= 75 ? "Fuerte" : score >= 40 ? "Media" : "Débil"}
@@ -158,12 +146,11 @@ const Register = () => {
               required
             />
 
-            {/* Rules list */}
             <div className="password-rules">
-              <p>La contraseña debe cumplir:</p>
+              <p>Debe cumplir con:</p>
               <ul>
                 <li className={rules.length ? "ok" : ""}>
-                  {rules.length ? "✔" : "✖"} Mínimo 8 caracteres
+                  {rules.length ? "✔" : "✖"} 8 caracteres mínimo
                 </li>
                 <li className={rules.lowercase ? "ok" : ""}>
                   {rules.lowercase ? "✔" : "✖"} Letra minúscula
@@ -175,10 +162,10 @@ const Register = () => {
                   {rules.number ? "✔" : "✖"} Número
                 </li>
                 <li className={rules.special ? "ok" : ""}>
-                  {rules.special ? "✔" : "✖"} Carácter especial (ej. !@#$%)
+                  {rules.special ? "✔" : "✖"} Carácter especial (!@#$%)
                 </li>
                 <li className={rules.match ? "ok" : ""}>
-                  {rules.match ? "✔" : "✖"} Las contraseñas coinciden
+                  {rules.match ? "✔" : "✖"} Coincidencia de contraseñas
                 </li>
               </ul>
             </div>
@@ -196,7 +183,11 @@ const Register = () => {
               </label>
             </div>
 
-            <button type="submit" className="register-btn" disabled={!canSubmit}>
+            <button
+              type="submit"
+              className="btn-gradient register-btn"
+              disabled={!canSubmit}
+            >
               {submitting ? "Registrando..." : "Crear Cuenta"}
             </button>
 

@@ -1,9 +1,11 @@
 // src/App.jsx
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import AdminPanel from "./pages/AdminPanel";
 import Cliente from "./pages/Cliente";
 import Inventario from "./pages/Inventario";
@@ -19,6 +21,9 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        
+        {/* 🔐 Importante: debe incluir el token */}
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* 👨‍💼 Rutas para empleado */}
         <Route path="/admin" element={<AdminPanel />} />
@@ -37,4 +42,3 @@ function App() {
 }
 
 export default App;
-

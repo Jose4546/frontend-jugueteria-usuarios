@@ -1,5 +1,7 @@
-// Apartados.jsx
+Apartdos.jsx
+
 import React from "react";
+import "./Apartados.css";
 
 function Apartados() {
   const apartados = [
@@ -198,6 +200,7 @@ function Apartados() {
       </div>
     </div>
   );
-};
+}
 
 export default Apartados;
+

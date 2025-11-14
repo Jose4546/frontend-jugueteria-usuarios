@@ -1,229 +1,131 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 body {
-  margin: 0;
   font-family: "Poppins", sans-serif;
-  background: linear-gradient(to right, #f8fbff, #fffde7);
+  background: linear-gradient(to right, #fdf4ff, #faf5ff, #fffafc);
+  margin: 0;
+  color: #333;
 }
 
-.register-container {
+/* Estructura principal */
+.register-page {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 2rem;
 }
 
-.register-box {
-  display: flex;
-  background: #fff;
-  width: 900px;
+.register-card {
+  background: white;
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 480px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   overflow: hidden;
+  animation: fadeIn 0.6s ease;
 }
 
-/* Panel izquierdo */
-.register-left {
-  background-color: #e91e63;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Encabezado */
+.register-header {
+  background: linear-gradient(to right, #f93b9a, #f93b9a);
   color: white;
-  flex: 1;
-  padding: 60px 40px;
-  text-align: center;
+  padding: 1.5rem;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.register-header .logo {
+  width: 55px;
+  height: 55px;
+  background: #fcd34d;
+  color: #f93b9a;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
   justify-content: center;
 }
 
-.register-left h1 {
-  font-size: 24px;
-  margin: 0;
-  line-height: 1.4;
+/* Contenido */
+.register-content {
+  padding: 2rem;
 }
 
-.register-left h2 {
-  font-size: 28px;
-  font-weight: 700;
-  color: #ffeb3b;
-  margin-top: 10px;
+.register-form h2 {
+  margin-top: 0;
+  color: #f93b9a;
 }
 
-.register-left p {
-  font-size: 14px;
-  margin-top: 20px;
-}
-
-.line {
-  width: 50px;
-  height: 3px;
-  background-color: #00bcd4;
-  margin: 15px auto;
-  border-radius: 2px;
-}
-
-.circles {
-  margin-top: 30px;
-}
-
-.circle {
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  margin: 0 6px;
-}
-
-.cyan {
-  background-color: #00bcd4;
-}
-
-.yellow {
-  background-color: #ffeb3b;
-}
-
-.orange {
-  background-color: #ff9800;
-}
-
-/* Panel derecho */
-.register-right {
-  flex: 1;
-  padding: 50px 60px;
-  background: #fff;
-}
-
-.register-right h2 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 5px;
-  color: #222;
-}
-
-.register-right p {
-  color: #777;
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
+.form-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
 }
 
 label {
-  font-weight: 500;
-  margin-bottom: 5px;
-  color: #333;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
 }
 
 input[type="text"],
 input[type="email"],
 input[type="password"] {
+  width: 100%;
   padding: 10px 12px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1.8px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 14px;
   font-size: 14px;
-  outline: none;
+  transition: border-color 0.3s ease;
 }
 
 input:focus {
-  border-color: #e91e63;
+  border-color: #f93b9a;
+  outline: none;
 }
 
-.checkbox-container {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.checkbox-container input {
-  margin-right: 8px;
-}
-
-.register-btn {
-  background-color: #e91e63;
-  color: #fff;
-  font-weight: 600;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.register-btn:hover {
-  background-color: #d81b60;
-}
-
-.login-link {
-  text-align: center;
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-.login-link .highlight {
-  color: #e91e63;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.login-link .highlight:hover {
-  text-decoration: underline;
-}
-
-/* Register.css (agrega al final o reemplaza partes necesarias) */
-
-.register-form input[type="password"],
-.register-form input[type="email"],
-.register-form input[type="text"] {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  font-size: 14px;
-  box-sizing: border-box;
-}
-
-/* Strength bar row */
+/* Barra de fortaleza */
 .strength-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 10px;
 }
 
 .strength-bar-bg {
   flex: 1;
-  height: 10px;
-  background: #eee;
+  height: 8px;
+  background: #f3f4f6;
   border-radius: 999px;
   overflow: hidden;
 }
 
 .strength-bar-fill {
   height: 100%;
-  width: 0%;
-  transition: width 300ms ease, background-color 300ms ease;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-/* color names used in JS: red, yellow, green */
 .strength-label {
-  min-width: 60px;
   font-weight: 600;
   text-transform: capitalize;
 }
 
-/* Rules list */
+/* Lista de reglas */
 .password-rules {
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: #333;
+  margin-bottom: 1rem;
 }
 
 .password-rules p {
-  margin: 0 0 6px 0;
   font-weight: 600;
+  margin: 0 0 4px;
 }
 
 .password-rules ul {
@@ -233,29 +135,63 @@ input:focus {
 }
 
 .password-rules li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  color: #b33; /* default bad color */
+  font-size: 13px;
+  color: #b33;
+  padding: 3px 0;
 }
 
 .password-rules li.ok {
-  color: #1b7a1b; /* green for ok */
+  color: #16a34a;
 }
 
-/* Disabled submit */
+/* Checkbox */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+}
+
+.checkbox-container label {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* Botones */
+.btn-gradient {
+  background: linear-gradient(to right, #f93b9a, #f93b9a);
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.btn-gradient:hover {
+  opacity: 0.9;
+}
+
 .register-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* Keep your existing left/right panel styles below or above */
-.register-container {
-  /* existing container styles... */
+/* Enlace a login */
+.login-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
 }
 
-/* If you want explicit color mapping: */
-.strength-bar-fill[style*="background-color: red"] { background: #ff4d4f; }   /* rojo */
-.strength-bar-fill[style*="background-color: yellow"] { background: #f6c84c; } /* amarillo */
-.strength-bar-fill[style*="background-color: green"] { background: #2ecc71; }  /* verde */
+.login-link .highlight {
+  color: #f93b9a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link .highlight:hover {
+  text-decoration: underline;
+}
